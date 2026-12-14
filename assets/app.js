@@ -505,7 +505,7 @@ function renderFilesTable(release) {
 
   const rows = [];
   if (targetInfo.factory) {
-    rows.push({ asset: targetInfo.factory, role: 'Factory / Merged (0x0 USB Flash)' });
+    rows.push({ asset: targetInfo.factory, role: 'Factory Default (0x0 USB Flash)' });
   }
   if (targetInfo.ota) {
     rows.push({ asset: targetInfo.ota, role: 'OTA App Partition' });

@@ -41,7 +41,7 @@ Follow [`worker/README.md`](worker/README.md) (takes ~2 minutes in the Cloudflar
 With `"mode": "auto"` in [`config.json`](config.json), **any public non-fork, non-archived repository** under `ForkTheState` that publishes a GitHub Release containing ESP32 `.bin` assets is automatically included on the next sync.
 
 - **Recognized chip names in `.bin` filenames**: `esp32`, `esp32s2`, `esp32s3`, `esp32c2`, `esp32c3`, `esp32c5`, `esp32c6`, `esp32h2`, `esp32p4`.
-- **Factory / USB images**: `*-merged.bin`, `*-factory.bin`, `*-factory-default.bin`, `*-full.bin`, `*-combined.bin`.
+- **Factory / USB images**: `*-factory-default.bin` (recommended standard; also supports `*-merged.bin`, `*-factory.bin`, `*-full.bin`, `*-combined.bin`).
 - **OTA images**: `*-ota.bin`, `*-app.bin`.
 - **Opt out a repo**: Add the GitHub topic `no-web-flasher` to the repository (or add its name to `discovery.exclude_repos` in `config.json`).
 - **Topic-only mode**: If you prefer explicit opt-in later, change `discovery.mode` in `config.json` from `"auto"` to `"topic"` and add the `web-flasher` topic to the repos you want listed.
