@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T20:38:16Z",
+  "generated_at": "2026-12-14T22:21:11Z",
   "owner": "ForkTheState",
   "projects": [
     {
@@ -9,7 +9,7 @@
       "repo": "Blue-Poison",
       "full_name": "ForkTheState/Blue-Poison",
       "name": "Blue Poison",
-      "description": "This simple firmware uses an ESP32 to record and then playback Bluetooth packets. This is designed for you to test and harden your own devices from attack.",
+      "description": "Blue Poison uses an ESP32 to record and then playback Bluetooth packets. This is designed for you to test and harden your own devices from attack.",
       "html_url": "https://github.com/ForkTheState/Blue-Poison",
       "homepage": "",
       "dedicated_flasher_url": "",
@@ -21,17 +21,107 @@
         "esp32c5",
         "esp32c6"
       ],
-      "latest_tag": "1.0.0",
-      "latest_published_at": "2026-12-14T19:47:52Z",
-      "release_count": 1,
+      "latest_tag": "1.0.1",
+      "latest_published_at": "2026-12-14T22:20:59Z",
+      "release_count": 2,
       "releases": [
+        {
+          "tag": "1.0.1",
+          "name": "1.0.1",
+          "prerelease": false,
+          "published_at": "2026-12-14T22:20:59Z",
+          "html_url": "https://github.com/ForkTheState/Blue-Poison/releases/tag/1.0.1",
+          "body": "## Flashing Instructions\n\n- **`factory-default.bin`**: Flashed via USB and **will wipe all flash** (use for first-time installs or partition layout changes):\n  `esptool --chip <esp32c3|esp32c5|esp32c6|esp32s3> write-flash 0x0 1.0.1-<target>-factory-default.bin`\n- **`ota.bin`**: Flashed from the setup web page (press **BOOT** -> connect to `BluePoison` Wi-Fi -> `http://192.168.4.1/`) and **only updates the app firmware**, preserving NVS settings.\n\n## Release Notes\n\n- Update workflow to notify the universal web flashers on updates. (4ae0238)\n- Update build workflow to change name of factory default firmware. (7fff4eb)\n\n\n**Full Changelog**: https://github.com/ForkTheState/Blue-Poison/compare/1.0.0...1.0.1",
+          "targets": {
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "1.0.1-esp32s3-factory-default.bin",
+                "size": 1116432,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32s3-factory-default.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32s3-factory-default.bin",
+                "updated_at": "2026-12-14T22:20:58Z",
+                "sha256": "2807be17688fb4628a634b612a0fc1c00f56907593f2ab9382dcbcd4f62c5657"
+              },
+              "ota": {
+                "name": "1.0.1-esp32s3-ota.bin",
+                "size": 1050896,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32s3-ota.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32s3-ota.bin",
+                "updated_at": "2026-12-14T22:20:59Z",
+                "sha256": "2d97c469369254cd0232dd2e2241fc3e1a9e30c222455661249c94e0b9ed1b7d"
+              }
+            },
+            "esp32c3": {
+              "chip": "esp32c3",
+              "chip_family": "ESP32-C3",
+              "factory": {
+                "name": "1.0.1-esp32c3-factory-default.bin",
+                "size": 1208096,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c3-factory-default.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c3-factory-default.bin",
+                "updated_at": "2026-12-14T22:20:59Z",
+                "sha256": "75bd3c65e353d310bfbc0117c5c81333c6b4784090aa11a6bd955cfaf065cb36"
+              },
+              "ota": {
+                "name": "1.0.1-esp32c3-ota.bin",
+                "size": 1142560,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c3-ota.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c3-ota.bin",
+                "updated_at": "2026-12-14T22:20:59Z",
+                "sha256": "c17bbf9706a728946225b24ef25bb3a7e813adba73365d94a81ecb1bd6d957fc"
+              }
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "1.0.1-esp32c5-factory-default.bin",
+                "size": 1435200,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c5-factory-default.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c5-factory-default.bin",
+                "updated_at": "2026-12-14T22:20:59Z",
+                "sha256": "ba939810c40b8f543439868544d54e4d0dbdedad616c965b0b99949c0dc4c770"
+              },
+              "ota": {
+                "name": "1.0.1-esp32c5-ota.bin",
+                "size": 1369664,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c5-ota.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c5-ota.bin",
+                "updated_at": "2026-12-14T22:20:59Z",
+                "sha256": "979f9472e8e7115c28a742577e38032a760dcfac097be091e103e9aaef7a6e1e"
+              }
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "1.0.1-esp32c6-factory-default.bin",
+                "size": 1390608,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c6-factory-default.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c6-factory-default.bin",
+                "updated_at": "2026-12-14T22:20:59Z",
+                "sha256": "c00f5962b08a6892831081118c994392de8471dfbb344eedf18e281a170f0b76"
+              },
+              "ota": {
+                "name": "1.0.1-esp32c6-ota.bin",
+                "size": 1325072,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c6-ota.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.1/1.0.1-esp32c6-ota.bin",
+                "updated_at": "2026-12-14T22:20:59Z",
+                "sha256": "9529ab6d2df4aaf8cd3518d3df6546dc46df1f54b2d41a27d08f652eaa753d06"
+              }
+            }
+          }
+        },
         {
           "tag": "1.0.0",
           "name": "1.0.0",
           "prerelease": false,
           "published_at": "2026-12-14T19:47:52Z",
           "html_url": "https://github.com/ForkTheState/Blue-Poison/releases/tag/1.0.0",
-          "body": "## Flashing Instructions\n\n- **`merged.bin`**: Flashed via USB and **will wipe all flash** (use for first-time installs or partition layout changes):\n  `esptool --chip <esp32c3|esp32c5|esp32c6|esp32s3> write-flash 0x0 1.0.0-<target>-merged.bin`\n- **`ota.bin`**: Flashed from the setup web page (press **BOOT** -> connect to `BluePoison` Wi-Fi -> `http://192.168.4.1/`) and **only updates the app firmware**, preserving NVS settings.\n\n## Release Notes\n\n- Initial Blue-Poison release. (68d4ba4)\n\n\n**Full Changelog**: https://github.com/ForkTheState/Blue-Poison/commits/1.0.0",
+          "body": "## Flashing Instructions\n\n- **`merged.bin`**: Flashed via USB and **will wipe all flash** (use for first-time installs or partition layout changes):\n  `esptool --chip <esp32c3|esp32c5|esp32c6|esp32s3> write-flash 0x0 1.0.0-<target>-merged.bin`\n- **`ota.bin`**: Flashed from the setup web page (press **BOOT** -> connect to `BluePoison` Wi-Fi -> `http://192.168.4.1/`) and **only updates the app firmware**, preserving NVS settings.\n\n## Release Notes\n\n- Initial Blue-Poison release. (09609a4)\n\n\n**Full Changelog**: https://github.com/ForkTheState/Blue-Poison/commits/1.0.0",
           "targets": {
             "esp32s3": {
               "chip": "esp32s3",
@@ -41,16 +131,16 @@
                 "size": 1116432,
                 "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32s3-merged.bin",
                 "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32s3-merged.bin",
-                "updated_at": "2026-12-14T19:47:52Z",
-                "sha256": "c76a9a55ff7d32b2e1705374b6de36bd3a881c6dcf86972cb1d2fb6e584a069a"
+                "updated_at": "2026-12-14T21:19:07Z",
+                "sha256": "d33ef3611c3c6f6ea33c2d5c88ae06229f02ada5315e6c94f7c45df817aef0ee"
               },
               "ota": {
                 "name": "1.0.0-esp32s3-ota.bin",
                 "size": 1050896,
                 "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32s3-ota.bin",
                 "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32s3-ota.bin",
-                "updated_at": "2026-12-14T19:47:52Z",
-                "sha256": "540f083e994142422c021ddfce25a418eb7e8fcce07cf31ae0a51975347ac49b"
+                "updated_at": "2026-12-14T21:19:07Z",
+                "sha256": "9135b5a6276839c0e7e95f407ddf496ff0966169c9cd2ccc9697905304362922"
               }
             },
             "esp32c3": {
@@ -61,16 +151,16 @@
                 "size": 1208096,
                 "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c3-merged.bin",
                 "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c3-merged.bin",
-                "updated_at": "2026-12-14T19:47:52Z",
-                "sha256": "64763b588ac06defda968d530059f365eeebe75a491561d1ddeab28c5374421c"
+                "updated_at": "2026-12-14T21:19:07Z",
+                "sha256": "c4ddb0704ab1b017934e89f0c1738057a04fb0f389590080e2d4c0eeb7ba8787"
               },
               "ota": {
                 "name": "1.0.0-esp32c3-ota.bin",
                 "size": 1142560,
                 "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c3-ota.bin",
                 "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c3-ota.bin",
-                "updated_at": "2026-12-14T19:47:51Z",
-                "sha256": "63776655ee707ec8b1ed14974d2183b5851002ecf759e322670f790db5ca7eb9"
+                "updated_at": "2026-12-14T21:19:07Z",
+                "sha256": "95e4655b7a6ee3a9fed233735d824c8ab8d442f5685692b52a063b9f4284ff20"
               }
             },
             "esp32c5": {
@@ -81,16 +171,16 @@
                 "size": 1435200,
                 "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c5-merged.bin",
                 "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c5-merged.bin",
-                "updated_at": "2026-12-14T19:47:51Z",
-                "sha256": "ab1333884bc6a899946dc7a89eff1075478227e7e4a555507079a5c602fcfea9"
+                "updated_at": "2026-12-14T21:19:07Z",
+                "sha256": "9d826af5a96f58d5e849f92d6b688347e4e4598ff205a43b34ba4a6a8218e905"
               },
               "ota": {
                 "name": "1.0.0-esp32c5-ota.bin",
                 "size": 1369664,
                 "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c5-ota.bin",
                 "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c5-ota.bin",
-                "updated_at": "2026-12-14T19:47:51Z",
-                "sha256": "179a78a742cf1344045772c26e8f5beb4cd7cc22ea9bda3c46fcb4c951225d89"
+                "updated_at": "2026-12-14T21:19:07Z",
+                "sha256": "023e9c0dafbd5a75420c220bd92bf6a798efefb6e570476a509e719cb4675f25"
               }
             },
             "esp32c6": {
@@ -101,16 +191,16 @@
                 "size": 1390608,
                 "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c6-merged.bin",
                 "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c6-merged.bin",
-                "updated_at": "2026-12-14T19:47:52Z",
-                "sha256": "7c2e9a17903579a89ba75a8aebe18ba041cb9ff5dcd7a3c3969a5feb047865db"
+                "updated_at": "2026-12-14T21:19:07Z",
+                "sha256": "0ac232bf44d9b2ac6c354f8c7de33de3680a9d359ed7c672d921200000a1c41a"
               },
               "ota": {
                 "name": "1.0.0-esp32c6-ota.bin",
                 "size": 1325072,
                 "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c6-ota.bin",
                 "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c6-ota.bin",
-                "updated_at": "2026-12-14T19:47:51Z",
-                "sha256": "3a307f9897062bcbd71069b8736a4e0f1543db293560d3c3c34c80c1c62c4e86"
+                "updated_at": "2026-12-14T21:19:07Z",
+                "sha256": "f7fe439c7a942fcb4cf8d540c59faa18a7b9b97738b6fc2410eb39ede1c519dc"
               }
             }
           }
@@ -123,7 +213,7 @@
       "repo": "Fleet-Sniffer",
       "full_name": "ForkTheState/Fleet-Sniffer",
       "name": "Fleet Sniffer",
-      "description": "ESP32 firmware releases for Fleet-Sniffer.",
+      "description": "Fleet Sniffer is a wardriving firmware for the ESP32 focused on finding fleet vehicles.",
       "html_url": "https://github.com/ForkTheState/Fleet-Sniffer",
       "homepage": "",
       "dedicated_flasher_url": "",
@@ -433,7 +523,7 @@
       "repo": "Signal-Scout-Watcher",
       "full_name": "ForkTheState/Signal-Scout-Watcher",
       "name": "Signal Scout Watcher",
-      "description": "ESP32 firmware releases for Signal-Scout-Watcher.",
+      "description": "Edge sensor firmware for the Signal Scout electronic intelligence (ELINT) platform.",
       "html_url": "https://github.com/ForkTheState/Signal-Scout-Watcher",
       "homepage": "",
       "dedicated_flasher_url": "https://forkthestate.github.io/Signal-Scout-Web-Flasher/",
