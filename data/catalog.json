@@ -1,0 +1,656 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-14T20:38:16Z",
+  "owner": "ForkTheState",
+  "projects": [
+    {
+      "id": "Blue-Poison",
+      "owner": "ForkTheState",
+      "repo": "Blue-Poison",
+      "full_name": "ForkTheState/Blue-Poison",
+      "name": "Blue Poison",
+      "description": "This simple firmware uses an ESP32 to record and then playback Bluetooth packets. This is designed for you to test and harden your own devices from attack.",
+      "html_url": "https://github.com/ForkTheState/Blue-Poison",
+      "homepage": "",
+      "dedicated_flasher_url": "",
+      "dedicated_flasher_label": "",
+      "topics": [],
+      "supported_chips": [
+        "esp32s3",
+        "esp32c3",
+        "esp32c5",
+        "esp32c6"
+      ],
+      "latest_tag": "1.0.0",
+      "latest_published_at": "2026-12-14T19:47:52Z",
+      "release_count": 1,
+      "releases": [
+        {
+          "tag": "1.0.0",
+          "name": "1.0.0",
+          "prerelease": false,
+          "published_at": "2026-12-14T19:47:52Z",
+          "html_url": "https://github.com/ForkTheState/Blue-Poison/releases/tag/1.0.0",
+          "body": "## Flashing Instructions\n\n- **`merged.bin`**: Flashed via USB and **will wipe all flash** (use for first-time installs or partition layout changes):\n  `esptool --chip <esp32c3|esp32c5|esp32c6|esp32s3> write-flash 0x0 1.0.0-<target>-merged.bin`\n- **`ota.bin`**: Flashed from the setup web page (press **BOOT** -> connect to `BluePoison` Wi-Fi -> `http://192.168.4.1/`) and **only updates the app firmware**, preserving NVS settings.\n\n## Release Notes\n\n- Initial Blue-Poison release. (68d4ba4)\n\n\n**Full Changelog**: https://github.com/ForkTheState/Blue-Poison/commits/1.0.0",
+          "targets": {
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "1.0.0-esp32s3-merged.bin",
+                "size": 1116432,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32s3-merged.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32s3-merged.bin",
+                "updated_at": "2026-12-14T19:47:52Z",
+                "sha256": "c76a9a55ff7d32b2e1705374b6de36bd3a881c6dcf86972cb1d2fb6e584a069a"
+              },
+              "ota": {
+                "name": "1.0.0-esp32s3-ota.bin",
+                "size": 1050896,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32s3-ota.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32s3-ota.bin",
+                "updated_at": "2026-12-14T19:47:52Z",
+                "sha256": "540f083e994142422c021ddfce25a418eb7e8fcce07cf31ae0a51975347ac49b"
+              }
+            },
+            "esp32c3": {
+              "chip": "esp32c3",
+              "chip_family": "ESP32-C3",
+              "factory": {
+                "name": "1.0.0-esp32c3-merged.bin",
+                "size": 1208096,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c3-merged.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c3-merged.bin",
+                "updated_at": "2026-12-14T19:47:52Z",
+                "sha256": "64763b588ac06defda968d530059f365eeebe75a491561d1ddeab28c5374421c"
+              },
+              "ota": {
+                "name": "1.0.0-esp32c3-ota.bin",
+                "size": 1142560,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c3-ota.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c3-ota.bin",
+                "updated_at": "2026-12-14T19:47:51Z",
+                "sha256": "63776655ee707ec8b1ed14974d2183b5851002ecf759e322670f790db5ca7eb9"
+              }
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "1.0.0-esp32c5-merged.bin",
+                "size": 1435200,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c5-merged.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c5-merged.bin",
+                "updated_at": "2026-12-14T19:47:51Z",
+                "sha256": "ab1333884bc6a899946dc7a89eff1075478227e7e4a555507079a5c602fcfea9"
+              },
+              "ota": {
+                "name": "1.0.0-esp32c5-ota.bin",
+                "size": 1369664,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c5-ota.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c5-ota.bin",
+                "updated_at": "2026-12-14T19:47:51Z",
+                "sha256": "179a78a742cf1344045772c26e8f5beb4cd7cc22ea9bda3c46fcb4c951225d89"
+              }
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "1.0.0-esp32c6-merged.bin",
+                "size": 1390608,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c6-merged.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c6-merged.bin",
+                "updated_at": "2026-12-14T19:47:52Z",
+                "sha256": "7c2e9a17903579a89ba75a8aebe18ba041cb9ff5dcd7a3c3969a5feb047865db"
+              },
+              "ota": {
+                "name": "1.0.0-esp32c6-ota.bin",
+                "size": 1325072,
+                "download_url": "https://github.com/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c6-ota.bin",
+                "proxy_path": "/ForkTheState/Blue-Poison/releases/download/1.0.0/1.0.0-esp32c6-ota.bin",
+                "updated_at": "2026-12-14T19:47:51Z",
+                "sha256": "3a307f9897062bcbd71069b8736a4e0f1543db293560d3c3c34c80c1c62c4e86"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Fleet-Sniffer",
+      "owner": "ForkTheState",
+      "repo": "Fleet-Sniffer",
+      "full_name": "ForkTheState/Fleet-Sniffer",
+      "name": "Fleet Sniffer",
+      "description": "ESP32 firmware releases for Fleet-Sniffer.",
+      "html_url": "https://github.com/ForkTheState/Fleet-Sniffer",
+      "homepage": "",
+      "dedicated_flasher_url": "",
+      "dedicated_flasher_label": "",
+      "topics": [],
+      "supported_chips": [
+        "esp32s3",
+        "esp32c5",
+        "esp32c6"
+      ],
+      "latest_tag": "3.0.1",
+      "latest_published_at": "2026-12-13T03:41:47Z",
+      "release_count": 5,
+      "releases": [
+        {
+          "tag": "3.0.1",
+          "name": "3.0.1",
+          "prerelease": false,
+          "published_at": "2026-12-13T03:41:47Z",
+          "html_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/tag/3.0.1",
+          "body": "## Flashing Instructions\n\n- **`merged.bin`**: Flashed via USB and **will wipe all flash** (use for first-time installs or partition layout changes):\n  `esptool --chip <esp32c5|esp32c6|esp32s3> write-flash 0x0 3.0.1-<target>-merged.bin`\n- **`ota.bin`**: Flashed from the provisioning web page (press **BOOT** -> connect to `FleetSniffer` Wi-Fi -> `http://192.168.4.1/`) and **only updates the app firmware**, preserving LittleFS definitions and saved targets.\n\n## Release Notes\n\n- Print version number on OLED on boot. (4c0c3fc)\n- Combine .bin instructions and commit details in release notes. Update release file to create release when manually run via actions. (1cf3d4d)\n\n\n**Full Changelog**: https://github.com/ForkTheState/Fleet-Sniffer/compare/3.0.0...3.0.1",
+          "targets": {
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "3.0.1-esp32s3-merged.bin",
+                "size": 1267808,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32s3-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32s3-merged.bin",
+                "updated_at": "2026-12-13T03:41:46Z",
+                "sha256": "c4555fa570fe47d7fdba04f3980bf315aa3e420052a1355376e2e07733baf94b"
+              },
+              "ota": {
+                "name": "3.0.1-esp32s3-ota.bin",
+                "size": 1202272,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32s3-ota.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32s3-ota.bin",
+                "updated_at": "2026-12-13T03:41:46Z",
+                "sha256": "ae1f47d9385220541606bf784ca94e725b0f6f8ffcd67c26e2bbde12bfb5da36"
+              }
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "3.0.1-esp32c5-merged.bin",
+                "size": 1610176,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32c5-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32c5-merged.bin",
+                "updated_at": "2026-12-13T03:41:46Z",
+                "sha256": "68081f3399987534c03fc5e1b8611eafd36ee582c46202f69d938a2145708065"
+              },
+              "ota": {
+                "name": "3.0.1-esp32c5-ota.bin",
+                "size": 1544640,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32c5-ota.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32c5-ota.bin",
+                "updated_at": "2026-12-13T03:41:46Z",
+                "sha256": "1a5db2ffe59d2bedc9cfd932b3bab5f517cd20cbe7c06abb9ca5b2807fb4d063"
+              }
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "3.0.1-esp32c6-merged.bin",
+                "size": 1546672,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32c6-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32c6-merged.bin",
+                "updated_at": "2026-12-13T03:41:47Z",
+                "sha256": "7ca90bd20c1e03954c576eb6c00994cdeafa374aec2593796b08783bfd30303e"
+              },
+              "ota": {
+                "name": "3.0.1-esp32c6-ota.bin",
+                "size": 1481136,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32c6-ota.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.1/3.0.1-esp32c6-ota.bin",
+                "updated_at": "2026-12-13T03:41:46Z",
+                "sha256": "ac6015471dffa5d9877d7c59696cf10b7159fde9d94333e5830411e762a14c0b"
+              }
+            }
+          }
+        },
+        {
+          "tag": "3.0.0",
+          "name": "3.0.0",
+          "prerelease": false,
+          "published_at": "2026-12-12T05:34:20Z",
+          "html_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/tag/3.0.0",
+          "body": "## Flashing Instructions\n\n- **`merged.bin`**: Flashed via USB and **will wipe all flash** (use for first-time installs or partition layout changes):\n  `esptool --chip <esp32c5|esp32c6|esp32s3> write-flash 0x0 3.0.0-<target>-merged.bin`\n- **`ota.bin`**: Flashed from the provisioning web page (press **BOOT** -> connect to `FleetSniffer` Wi-Fi -> `http://192.168.4.1/`) and **only updates the app firmware**, preserving LittleFS definitions and saved targets.\n\n## Release Notes\n\nAdd OTA via web provisioning page for ESP32 S3, C5, and C6.\n\n- Add OTA update via provisioning web page. (9a11abe)\n- Update workflow file for new version with OTA. (8407eeb)\n\n\n**Full Changelog**: https://github.com/ForkTheState/Fleet-Sniffer/compare/2.0.1...3.0.0",
+          "targets": {
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "3.0.0-1-g1cf3d4d-esp32s3-merged.bin",
+                "size": 1267792,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32s3-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32s3-merged.bin",
+                "updated_at": "2026-12-12T05:34:20Z",
+                "sha256": "6161d09ffb5ecf0328b628e937a36be4408566803377c05bb9d285e814f7b799"
+              },
+              "ota": {
+                "name": "3.0.0-1-g1cf3d4d-esp32s3-ota.bin",
+                "size": 1202256,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32s3-ota.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32s3-ota.bin",
+                "updated_at": "2026-12-12T05:34:20Z",
+                "sha256": "e26dc751b880aca0c6cc7eb73137e8b71f254ca9a4509bce55493f14955ab0a3"
+              }
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "3.0.0-1-g1cf3d4d-esp32c5-merged.bin",
+                "size": 1610144,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32c5-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32c5-merged.bin",
+                "updated_at": "2026-12-12T05:34:20Z",
+                "sha256": "732d795042d17fb678254341563ec3e13dc30d425d5ef3a91d98b021c4dda0c0"
+              },
+              "ota": {
+                "name": "3.0.0-1-g1cf3d4d-esp32c5-ota.bin",
+                "size": 1544608,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32c5-ota.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32c5-ota.bin",
+                "updated_at": "2026-12-12T05:34:20Z",
+                "sha256": "e5a96b9981abd45cb4ca4cc8a338144911da53a9cc1f30ac303c9fb5dedefb2a"
+              }
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "3.0.0-1-g1cf3d4d-esp32c6-merged.bin",
+                "size": 1546640,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32c6-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32c6-merged.bin",
+                "updated_at": "2026-12-12T05:34:20Z",
+                "sha256": "b0fa218ea825fba74ad301570a5b920184a2854b48172f94c6a4d4a5ab5f3955"
+              },
+              "ota": {
+                "name": "3.0.0-1-g1cf3d4d-esp32c6-ota.bin",
+                "size": 1481104,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32c6-ota.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/3.0.0/3.0.0-1-g1cf3d4d-esp32c6-ota.bin",
+                "updated_at": "2026-12-12T05:34:20Z",
+                "sha256": "f25f5ea3b6c73847c47ca33e069e58142ed4d6016167a480d6069c2b2793bbd8"
+              }
+            }
+          }
+        },
+        {
+          "tag": "2.0.1",
+          "name": "2.0.1",
+          "prerelease": false,
+          "published_at": "2026-12-08T16:55:15Z",
+          "html_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/tag/2.0.1",
+          "body": "",
+          "targets": {
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "esp32s3-merged.bin",
+                "size": 1254528,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/2.0.1/esp32s3-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/2.0.1/esp32s3-merged.bin",
+                "updated_at": "2026-12-08T16:55:15Z",
+                "sha256": "9f4424aaf779d0ee7eb7746ad3de103834450d0957345e1c87280126e06c33ab"
+              },
+              "ota": null
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "esp32c5-merged.bin",
+                "size": 1594624,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/2.0.1/esp32c5-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/2.0.1/esp32c5-merged.bin",
+                "updated_at": "2026-12-08T16:55:15Z",
+                "sha256": "22af31178113296e029c126701d1bc137c10728ea50bb0db581bfd4d43291c8c"
+              },
+              "ota": null
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "esp32c6-merged.bin",
+                "size": 1531040,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/2.0.1/esp32c6-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/2.0.1/esp32c6-merged.bin",
+                "updated_at": "2026-12-08T16:55:15Z",
+                "sha256": "4309db3ed0347435642cddf027901da41b40ad5cc4c3c694d8093d01a1d590cd"
+              },
+              "ota": null
+            }
+          }
+        },
+        {
+          "tag": "2.0.0",
+          "name": "2.0.0",
+          "prerelease": false,
+          "published_at": "2026-12-08T03:58:34Z",
+          "html_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/tag/2.0.0",
+          "body": "",
+          "targets": {
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "esp32s3-merged.bin",
+                "size": 1251808,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/2.0.0/esp32s3-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/2.0.0/esp32s3-merged.bin",
+                "updated_at": "2026-12-08T03:58:33Z",
+                "sha256": "580a547aa0699d8f5280ba9e7a443ad447879782db665c3fd8c6d56aa8a91a01"
+              },
+              "ota": null
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "esp32c5-merged.bin",
+                "size": 1592048,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/2.0.0/esp32c5-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/2.0.0/esp32c5-merged.bin",
+                "updated_at": "2026-12-08T03:58:33Z",
+                "sha256": "beaadafd24c510ac4ebb93bcafaa64fa297df2bacc0ef04be8f4403670c815e2"
+              },
+              "ota": null
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "esp32c6-merged.bin",
+                "size": 1528448,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/2.0.0/esp32c6-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/2.0.0/esp32c6-merged.bin",
+                "updated_at": "2026-12-08T03:58:33Z",
+                "sha256": "1c46fb4795d3252bbfcb8923cefb9427ae2365c9fe3a3d6f83a496ed0bc01920"
+              },
+              "ota": null
+            }
+          }
+        },
+        {
+          "tag": "1.0.0",
+          "name": "1.0.0",
+          "prerelease": false,
+          "published_at": "2026-11-30T05:24:35Z",
+          "html_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/tag/1.0.0",
+          "body": "",
+          "targets": {
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "esp32s3-merged.bin",
+                "size": 1145632,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/1.0.0/esp32s3-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/1.0.0/esp32s3-merged.bin",
+                "updated_at": "2026-11-30T05:24:35Z",
+                "sha256": "254ad895b10d61f185e1e21e499aea36a3e3ebffbc4b0f5c449c63ab8b220906"
+              },
+              "ota": null
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "esp32c5-merged.bin",
+                "size": 1469776,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/1.0.0/esp32c5-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/1.0.0/esp32c5-merged.bin",
+                "updated_at": "2026-11-30T05:24:35Z",
+                "sha256": "ed707e310a0dec9a3394f940ca02c53cb6833681705035a1e9118bdd4121736e"
+              },
+              "ota": null
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "esp32c6-merged.bin",
+                "size": 1407024,
+                "download_url": "https://github.com/ForkTheState/Fleet-Sniffer/releases/download/1.0.0/esp32c6-merged.bin",
+                "proxy_path": "/ForkTheState/Fleet-Sniffer/releases/download/1.0.0/esp32c6-merged.bin",
+                "updated_at": "2026-11-30T05:24:35Z",
+                "sha256": "fc038a5d181e2fd5969bb98b84be391722f6ac052c422c0ee36246fb79a39b83"
+              },
+              "ota": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "Signal-Scout-Watcher",
+      "owner": "ForkTheState",
+      "repo": "Signal-Scout-Watcher",
+      "full_name": "ForkTheState/Signal-Scout-Watcher",
+      "name": "Signal Scout Watcher",
+      "description": "ESP32 firmware releases for Signal-Scout-Watcher.",
+      "html_url": "https://github.com/ForkTheState/Signal-Scout-Watcher",
+      "homepage": "",
+      "dedicated_flasher_url": "https://forkthestate.github.io/Signal-Scout-Web-Flasher/",
+      "dedicated_flasher_label": "Open Signal-Scout NVS Flasher",
+      "topics": [],
+      "supported_chips": [
+        "esp32",
+        "esp32s3",
+        "esp32c3",
+        "esp32c5",
+        "esp32c6"
+      ],
+      "latest_tag": "1.0.1",
+      "latest_published_at": "2026-11-27T03:14:05Z",
+      "release_count": 2,
+      "releases": [
+        {
+          "tag": "1.0.1",
+          "name": "Signal Scout Watcher 1.0.1",
+          "prerelease": false,
+          "published_at": "2026-11-27T03:14:05Z",
+          "html_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/tag/1.0.1",
+          "body": "**Full Changelog**: https://github.com/WhatIsInCreedmoor/Signal-Scout-Watcher/compare/1.0.0...1.0.1",
+          "targets": {
+            "esp32": {
+              "chip": "esp32",
+              "chip_family": "ESP32",
+              "factory": {
+                "name": "v1.0.1-esp32-factory-default.bin",
+                "size": 1350672,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32-factory-default.bin",
+                "updated_at": "2026-11-30T02:25:52Z",
+                "sha256": "24cb976c020a663c098ffd1ecd02c6628e8fe5ac80fa3722db0a9ff1af0ad5d3"
+              },
+              "ota": {
+                "name": "v1.0.1-esp32-ota.bin",
+                "size": 1219600,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32-ota.bin",
+                "updated_at": "2026-11-30T02:25:52Z",
+                "sha256": "8894a46a0c96da1ebb3f1cb9941f318bed3fc748e12d57d05f75a6358cb9e613"
+              }
+            },
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "v1.0.1-esp32s3-factory-default.bin",
+                "size": 1358912,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32s3-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32s3-factory-default.bin",
+                "updated_at": "2026-11-30T02:25:53Z",
+                "sha256": "0062a2268b59241a23cdd71e5c1b81c9346477ef07311677aa7507516d46a526"
+              },
+              "ota": {
+                "name": "v1.0.1-esp32s3-ota.bin",
+                "size": 1227840,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32s3-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32s3-ota.bin",
+                "updated_at": "2026-11-30T02:25:53Z",
+                "sha256": "b3535e239bf9f06ea234607f4ca8d80a2858cc37986176130ed36553b9aecf04"
+              }
+            },
+            "esp32c3": {
+              "chip": "esp32c3",
+              "chip_family": "ESP32-C3",
+              "factory": {
+                "name": "v1.0.1-esp32c3-factory-default.bin",
+                "size": 1455312,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c3-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c3-factory-default.bin",
+                "updated_at": "2026-11-30T02:25:52Z",
+                "sha256": "d80427966efea013ff6eecd98919a2cc8e830162729d101473a08297adb27db1"
+              },
+              "ota": {
+                "name": "v1.0.1-esp32c3-ota.bin",
+                "size": 1324240,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c3-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c3-ota.bin",
+                "updated_at": "2026-11-30T02:25:52Z",
+                "sha256": "93acccb343888470b34c5e1ff97284e48c6605fca052108efd8f363ec06d707d"
+              }
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "v1.0.1-esp32c5-factory-default.bin",
+                "size": 1686128,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c5-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c5-factory-default.bin",
+                "updated_at": "2026-11-30T02:25:52Z",
+                "sha256": "68e3e35707075010653326312ce92d91f6d4ef56f9237946c91e768d7e0f8569"
+              },
+              "ota": {
+                "name": "v1.0.1-esp32c5-ota.bin",
+                "size": 1555056,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c5-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c5-ota.bin",
+                "updated_at": "2026-11-30T02:25:53Z",
+                "sha256": "f75bb9780fcbf2b17f547d12b598878017f6b43675fa5649bf91fb13ee7c58e0"
+              }
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "v1.0.1-esp32c6-factory-default.bin",
+                "size": 1642384,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c6-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c6-factory-default.bin",
+                "updated_at": "2026-11-30T02:25:53Z",
+                "sha256": "7da5cd2c33eb16471b16ad4ea5d314fad0f615fe0a06c629780686c848aeab29"
+              },
+              "ota": {
+                "name": "v1.0.1-esp32c6-ota.bin",
+                "size": 1511312,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c6-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.1/v1.0.1-esp32c6-ota.bin",
+                "updated_at": "2026-11-30T02:25:53Z",
+                "sha256": "4c6d1d9d84c0340bdc6d6c38b9f8c38c3ade6ab1ea173f2236542e7c5937277d"
+              }
+            }
+          }
+        },
+        {
+          "tag": "1.0.0",
+          "name": "Signal Scout Watcher 1.0.0",
+          "prerelease": false,
+          "published_at": "2026-11-15T06:39:04Z",
+          "html_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/tag/1.0.0",
+          "body": "**Full Changelog**: https://github.com/WhatIsInCreedmoor/Signal-Scout-Watcher/commits/1.0.0",
+          "targets": {
+            "esp32s3": {
+              "chip": "esp32s3",
+              "chip_family": "ESP32-S3",
+              "factory": {
+                "name": "v1.0.0-esp32s3-factory-default.bin",
+                "size": 1358928,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32s3-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32s3-factory-default.bin",
+                "updated_at": "2026-11-15T06:39:04Z",
+                "sha256": "54a9a50c604b9ffcc13c9c62a1a833e6117ea5665e6f2ee376ac53ff2182b4c2"
+              },
+              "ota": {
+                "name": "v1.0.0-esp32s3-ota.bin",
+                "size": 1227856,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32s3-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32s3-ota.bin",
+                "updated_at": "2026-11-15T06:39:04Z",
+                "sha256": "a9463f1166ea76bd8c23a39fe1a18aea8166188747146ea508e09c78659fb313"
+              }
+            },
+            "esp32c3": {
+              "chip": "esp32c3",
+              "chip_family": "ESP32-C3",
+              "factory": {
+                "name": "v1.0.0-esp32c3-factory-default.bin",
+                "size": 1455312,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c3-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c3-factory-default.bin",
+                "updated_at": "2026-11-15T06:39:03Z",
+                "sha256": "79d0505bba99e6c5d33cd290c9def05cf547f9d3d4279abdb730042022af0552"
+              },
+              "ota": {
+                "name": "v1.0.0-esp32c3-ota.bin",
+                "size": 1324240,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c3-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c3-ota.bin",
+                "updated_at": "2026-11-15T06:39:03Z",
+                "sha256": "d1fbf6e969da61e1fc5e18124b2aa99f61039e209770146c29c834b83335edbb"
+              }
+            },
+            "esp32c5": {
+              "chip": "esp32c5",
+              "chip_family": "ESP32-C5",
+              "factory": {
+                "name": "v1.0.0-esp32c5-factory-default.bin",
+                "size": 1686112,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c5-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c5-factory-default.bin",
+                "updated_at": "2026-11-15T06:39:03Z",
+                "sha256": "0b7e20b61fd713b32e9972dfa932318d8b2bea947348e6d35d2706c10651c8df"
+              },
+              "ota": {
+                "name": "v1.0.0-esp32c5-ota.bin",
+                "size": 1555040,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c5-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c5-ota.bin",
+                "updated_at": "2026-11-15T06:39:03Z",
+                "sha256": "b9990e2f5be18566dbe58cc12c5659be49d17e046bbc8a778c714ec96cd75b7c"
+              }
+            },
+            "esp32c6": {
+              "chip": "esp32c6",
+              "chip_family": "ESP32-C6",
+              "factory": {
+                "name": "v1.0.0-esp32c6-factory-default.bin",
+                "size": 1642400,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c6-factory-default.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c6-factory-default.bin",
+                "updated_at": "2026-11-15T06:39:03Z",
+                "sha256": "36aa65e2505e52d4f0775f6ef166d0cc5da6a6a0886255b2728f71998d5edd27"
+              },
+              "ota": {
+                "name": "v1.0.0-esp32c6-ota.bin",
+                "size": 1511328,
+                "download_url": "https://github.com/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c6-ota.bin",
+                "proxy_path": "/ForkTheState/Signal-Scout-Watcher/releases/download/1.0.0/v1.0.0-esp32c6-ota.bin",
+                "updated_at": "2026-11-15T06:39:04Z",
+                "sha256": "2307f77e303395b6d415f9f23991afb02e9872d2ac0544dc6b3152bb69d6a9bd"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

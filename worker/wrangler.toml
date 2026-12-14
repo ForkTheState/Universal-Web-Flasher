@@ -1,0 +1,9 @@
+name = "forkthestate-web-flasher-proxy"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_OWNERS = "ForkTheState"
+# To lock CORS strictly to your GitHub Pages origin, change "*" to:
+# ALLOWED_ORIGIN = "https://forkthestate.github.io"
+ALLOWED_ORIGIN = "*"

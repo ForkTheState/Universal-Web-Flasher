@@ -1,0 +1,23 @@
+{
+  "site_title": "ForkTheState Universal Web Flasher",
+  "site_subtitle": "Flash any ForkTheState ESP32 firmware release directly over USB WebSerial.",
+  "github_owner": "ForkTheState",
+  "github_owner_type": "user",
+  "worker_proxy_url": "https://flasher-proxy.forkthestate.com",
+  "discovery": {
+    "mode": "auto",
+    "include_topic": "web-flasher",
+    "exclude_topic": "no-web-flasher",
+    "include_prereleases": true,
+    "exclude_repos": [
+      "Universal-Web-Flasher"
+    ],
+    "extra_repos": []
+  },
+  "project_overrides": {
+    "Signal-Scout-Watcher": {
+      "dedicated_flasher_url": "https://forkthestate.github.io/Signal-Scout-Web-Flasher/",
+      "dedicated_flasher_label": "Open Signal-Scout NVS Flasher"
+    }
+  }
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForkTheState Universal Web Flasher</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </span>
+          <div>
+            <h1 id="site_title">ForkTheState Universal Web Flasher</h1>
+            <p id="site_subtitle" class="subtitle">Flash any ForkTheState ESP32 firmware release directly over USB WebSerial.</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="open_proxy_btn" class="chip-btn" title="Configure Cloudflare Worker CORS proxy">
+            <span id="proxy_dot" class="status-dot dot-warn" aria-hidden="true"></span>
+            <span id="proxy_btn_label">Proxy: Not Set</span>
+          </button>
+          <a id="owner_repo_link" class="chip-link" href="https://github.com/ForkTheState" target="_blank" rel="noopener noreferrer">ForkTheState</a>
+          <a class="chip-link" href="https://github.com/ForkTheState/Universal-Web-Flasher" target="_blank" rel="noopener noreferrer">Flasher Repo</a>
+        </div>
+      </div>
+      <div class="sync-row">
+        <span id="catalog_sync_label" class="hint-text">Loading firmware catalog...</span>
+      </div>
+    </header>
+
+    <div id="browser_warn" class="banner banner-warn hidden">
+      WebSerial is not available in this browser. Open this page over HTTPS (or localhost) in a desktop Chromium browser such as Chrome, Edge, Brave, or Opera.
+    </div>
+
+    <div class="banner banner-info">
+      <strong>Public Unencrypted Firmware Only:</strong> This flasher supports unencrypted ESP32 firmware builds over USB WebSerial. Projects with custom provisioning tools link directly to their dedicated flasher when selected.
+    </div>
+
+    <div id="proxy_warn" class="banner banner-warn hidden">
+      <div class="banner-flex">
+        <span>
+          <strong>Cloudflare Worker Proxy Not Configured:</strong> Direct browser downloads from GitHub Releases are blocked by CORS. Configure your Worker URL in <code>config.json</code> or test one now to enable one-click flashing.
+        </span>
+        <button type="button" id="banner_proxy_btn" class="btn-secondary btn-sm">Configure Worker URL</button>
+      </div>
+    </div>
+
+    <div id="status_banner" class="banner hidden"></div>
+
+    <!-- Step 1: Select Project -->
+    <section class="card">
+      <div class="card-header-row">
+        <h2>1. Select Project</h2>
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="project_search"
+            placeholder="Filter projects or chips (e.g. esp32c6)..."
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+      </div>
+      <div id="projects_grid" class="projects-grid">
+        <div class="empty-state">Loading discovered repositories...</div>
+      </div>
+    </section>
+
+    <!-- Step 2: Release, Target Chip & Flash -->
+    <section id="flash_card" class="card">
+      <div class="card-header-row">
+        <h2 id="flash_card_title">2. Firmware Release &amp; Flash</h2>
+        <div id="project_header_links" class="repo-links"></div>
+      </div>
+
+      <div class="controls-grid three-col">
+        <div>
+          <label for="version_select">Firmware Release</label>
+          <select id="version_select" disabled>
+            <option value="">Select a project...</option>
+          </select>
+        </div>
+        <div>
+          <label for="target_select">Target Chip</label>
+          <select id="target_select" disabled>
+            <option value="auto">Auto-detect connected chip (Recommended)</option>
+          </select>
+        </div>
+        <div>
+          <label for="baud_select">Flash Baud Rate</label>
+          <select id="baud_select">
+            <option value="460800" selected>460800 (Recommended)</option>
+            <option value="921600">921600 (Fast)</option>
+            <option value="115200">115200 (Safe / Slow)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="build_meta" class="meta-strip hidden">
+        <div>Release: <strong id="meta_tag">-</strong> <a id="meta_release_link" class="hidden" target="_blank" rel="noopener noreferrer">(GitHub)</a></div>
+        <div>Published: <strong id="meta_date">-</strong></div>
+        <div>Chips: <strong id="meta_targets">-</strong></div>
+        <div id="meta_dedicated_wrap" class="hidden">
+          <a id="meta_dedicated_link" class="badge-link" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+
+      <div id="notes_wrap" class="notes-wrap hidden">
+        <button type="button" id="toggle_notes_btn" class="advanced-toggle" aria-expanded="false">Show Release Notes</button>
+        <div id="release_notes_body" class="release-notes hidden"></div>
+      </div>
+
+      <div class="options-stack">
+        <label class="check-row">
+          <input type="checkbox" id="preserve_nvs_chk" checked>
+          <span>Preserve existing NVS / device settings (skips <code>nvs</code> / <code>nvs_keys</code> partitions when present)</span>
+        </label>
+        <label class="check-row" style="margin-bottom: 0;">
+          <input type="checkbox" id="erase_all_chk">
+          <span>Erase entire flash before writing (resets all stored Wi-Fi/settings and partition data)</span>
+        </label>
+      </div>
+
+      <div class="flash-action">
+        <button type="button" id="flash_btn" class="btn-install" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v12" />
+            <polyline points="7 9 12 14 17 9" />
+            <path d="M5 18h14" />
+          </svg>
+          <span>Connect &amp; Flash Firmware</span>
+        </button>
+
+        <button type="button" id="toggle_local_btn" class="btn-secondary">
+          Flash Local .bin File
+        </button>
+
+        <button type="button" id="serial_console_btn" class="btn-secondary">
+          Serial Console (115200)
+        </button>
+      </div>
+
+      <!-- Collapsible Local .bin Flash Panel -->
+      <div id="local_flash_panel" class="local-panel hidden">
+        <div class="controls-grid">
+          <div>
+            <label for="local_file_input">Local Firmware Binary (<code>.bin</code>)</label>
+            <input type="file" id="local_file_input" accept=".bin">
+          </div>
+          <div>
+            <label for="local_offset_input">Flash Offset</label>
+            <input type="text" id="local_offset_input" value="0x0" class="mono" autocapitalize="none" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="flash-action" style="margin-top: 8px;">
+          <button type="button" id="flash_local_btn" class="btn-secondary" disabled>
+            Flash Selected Local Binary
+          </button>
+          <span class="hint-text">Uses the same NVS preservation &amp; erase options above (when offset is <code>0x0</code>).</span>
+        </div>
+      </div>
+
+      <p class="hint-text" style="margin-top: 10px;">
+        Tip: Hold the <strong>BOOT</strong> button while plugging in USB if the board does not enter download mode automatically.
+      </p>
+
+      <div id="progress_wrap" class="progress-wrap hidden">
+        <div id="progress_bar_section">
+          <div class="progress-header">
+            <span id="progress_label">Ready</span>
+            <strong id="progress_pct">0%</strong>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progress_fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="console-header">
+          <span id="console_title">WebSerial Console</span>
+          <div class="console-actions">
+            <button type="button" id="copy_log_btn" class="btn-secondary btn-xs">Copy Log</button>
+            <button type="button" id="clear_log_btn" class="btn-secondary btn-xs">Clear Log</button>
+          </div>
+        </div>
+        <pre id="console_log" class="console-box"></pre>
+      </div>
+    </section>
+
+    <!-- Step 3: Release Files & Direct Downloads -->
+    <section id="files_card" class="card hidden">
+      <h2>3. Release Files &amp; Direct Downloads</h2>
+      <p class="hint-text" style="margin-bottom: 12px;">
+        Factory/Merged binaries flash at <code>0x0</code> via USB. OTA binaries are for in-app or Wi-Fi portal updates.
+      </p>
+      <div id="file_tabs" class="target-tabs"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Role</th>
+              <th>Size</th>
+            </tr>
+          </thead>
+          <tbody id="files_tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Proxy Settings Modal -->
+  <div id="proxy_modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proxy_modal_title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="proxy_modal_title">Cloudflare Worker Proxy Settings</h2>
+        <button type="button" id="close_proxy_modal_btn" class="btn-icon" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="hint-text" style="margin-bottom: 14px;">
+        GitHub Releases blocks direct browser <code>fetch()</code> requests via CORS. Enter your deployed Cloudflare Worker URL (see <code>worker/README.md</code>) to stream <code>.bin</code> files directly to WebSerial.
+      </p>
+      <div class="field-group">
+        <label for="proxy_url_input">Worker Base URL</label>
+        <input
+          type="text"
+          id="proxy_url_input"
+          placeholder="https://forkthestate-web-flasher-proxy.your-name.workers.dev"
+          autocapitalize="none"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <div class="help">
+          Saved in your browser's <code>localStorage</code> as an override. To make it permanent for all visitors, set <code>worker_proxy_url</code> in <code>config.json</code>.
+        </div>
+      </div>
+      <div id="proxy_test_result" class="banner hidden"></div>
+      <div class="modal-actions">
+        <button type="button" id="test_proxy_btn" class="btn-secondary">Test /health</button>
+        <button type="button" id="reset_proxy_btn" class="btn-secondary">Reset to config.json</button>
+        <button type="button" id="save_proxy_btn" class="btn-install">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

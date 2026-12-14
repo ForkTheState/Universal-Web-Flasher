@@ -1,0 +1,76 @@
+name: Sync Firmware Catalog
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  repository_dispatch:
+    types: [firmware-released, sync-catalog]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force rewrite data/catalog.json even if project metadata is unchanged'
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - 'config.json'
+      - 'scripts/sync_catalog.py'
+      - '.github/workflows/sync-catalog.yml'
+
+concurrency:
+  group: sync-catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Sync Releases to data/catalog.json
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync Firmware Catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_SYNC: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          if [ "${FORCE_SYNC}" = "true" ]; then
+            python3 scripts/sync_catalog.py --force
+          else
+            python3 scripts/sync_catalog.py
+          fi
+
+      - name: Commit & Push Updated Catalog
+        run: |
+          if git diff --quiet data/catalog.json 2>/dev/null && [ -z "$(git status --porcelain data/catalog.json)" ]; then
+            echo "No changes to data/catalog.json."
+            exit 0
+          fi
+
+          SUMMARY=$(python3 -c '
+          import json
+          with open("data/catalog.json", "r", encoding="utf-8") as f:
+              d = json.load(f)
+          projs = d.get("projects", [])
+          rels = sum(p.get("release_count", 0) for p in projs)
+          print(f"{len(projs)} projects, {rels} releases")
+          ')
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/catalog.json
+          git commit -m "Sync firmware catalog (${SUMMARY})"
+          DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
+          git pull --rebase origin "${DEFAULT_BRANCH}"
+          git push origin "HEAD:${DEFAULT_BRANCH}"
