@@ -4,3 +4,5 @@ worker/.wrangler/
 __pycache__/
 *.pyc
 .env
+data/catalog.json
+_site/

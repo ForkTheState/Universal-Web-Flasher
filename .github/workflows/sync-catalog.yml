@@ -1,35 +1,25 @@
-name: Sync Firmware Catalog
+name: Sync Catalog & Deploy Pages
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
-  repository_dispatch:
-    types: [firmware-released, sync-catalog]
-  workflow_dispatch:
-    inputs:
-      force:
-        description: 'Force rewrite data/catalog.json even if project metadata is unchanged'
-        required: false
-        type: boolean
-        default: false
   push:
     branches:
       - main
-    paths:
-      - 'config.json'
-      - 'scripts/sync_catalog.py'
-      - '.github/workflows/sync-catalog.yml'
+  repository_dispatch:
+    types: [firmware-released, sync-catalog]
+  workflow_dispatch:
 
 concurrency:
-  group: sync-catalog
+  group: pages
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
-  sync:
-    name: Sync Releases to data/catalog.json
+  build:
+    name: Build Catalog & Site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -43,34 +33,31 @@ jobs:
       - name: Sync Firmware Catalog
         env:
           GH_TOKEN: ${{ github.token }}
-          FORCE_SYNC: ${{ github.event.inputs.force || 'false' }}
+        run: python3 scripts/sync_catalog.py --force
+
+      - name: Stage Static Site
         run: |
-          if [ "${FORCE_SYNC}" = "true" ]; then
-            python3 scripts/sync_catalog.py --force
-          else
-            python3 scripts/sync_catalog.py
-          fi
+          rm -rf _site
+          mkdir -p _site
+          cp .nojekyll index.html config.json _site/
+          cp -R assets data _site/
 
-      - name: Commit & Push Updated Catalog
-        run: |
-          if git diff --quiet data/catalog.json 2>/dev/null && [ -z "$(git status --porcelain data/catalog.json)" ]; then
-            echo "No changes to data/catalog.json."
-            exit 0
-          fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
-          SUMMARY=$(python3 -c '
-          import json
-          with open("data/catalog.json", "r", encoding="utf-8") as f:
-              d = json.load(f)
-          projs = d.get("projects", [])
-          rels = sum(p.get("release_count", 0) for p in projs)
-          print(f"{len(projs)} projects, {rels} releases")
-          ')
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/catalog.json
-          git commit -m "Sync firmware catalog (${SUMMARY})"
-          DEFAULT_BRANCH="${{ github.event.repository.default_branch }}"
-          git pull --rebase origin "${DEFAULT_BRANCH}"
-          git push origin "HEAD:${DEFAULT_BRANCH}"
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

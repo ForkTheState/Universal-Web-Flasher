@@ -4,8 +4,8 @@ A browser-based ESP32 USB WebSerial flasher for all `ForkTheState` firmware proj
 
 ## How It Works
 
-1. **Auto-Discovery & Catalog Sync (`.github/workflows/sync-catalog.yml`)**  
-   Every 30 minutes (or instantly via `repository_dispatch`), `scripts/sync_catalog.py` scans public repositories under `ForkTheState`, finds every published ESP32 firmware release (`.bin` assets), and updates [`data/catalog.json`](data/catalog.json) — without storing any binaries in this repo.
+1. **Auto-Discovery & Pages Deploy (`.github/workflows/sync-catalog.yml`)**  
+   On every push to `main`, firmware release webhook (`repository_dispatch`), or manual **Run workflow**, `scripts/sync_catalog.py` scans public repositories under `ForkTheState`, builds `data/catalog.json` inside the runner, and deploys directly to GitHub Pages via `actions/deploy-pages` — without committing generated files back to `main` or storing any binaries.
 2. **Static UI on GitHub Pages (`index.html`, `assets/app.js`)**  
    Reads `data/catalog.json` so visitors can browse all projects, every historical release, release notes, and direct OTA/factory downloads without hitting GitHub's API rate limits.
 3. **Cloudflare Worker Proxy (`worker/src/index.js`)**  
@@ -20,8 +20,7 @@ A browser-based ESP32 USB WebSerial flasher for all `ForkTheState` firmware proj
 ### 1. Push & Enable GitHub Pages
 1. Push this repository to `ForkTheState/Universal-Web-Flasher` (`main` branch).
 2. In GitHub, open **Settings → Pages**:
-   - **Source**: `Deploy from a branch`
-   - **Branch**: `main` / `/ (root)`
+   - **Source**: `GitHub Actions`
 3. Your flasher will be live at `https://forkthestate.github.io/Universal-Web-Flasher/`.
 
 ### 2. Deploy the Cloudflare Worker
@@ -58,18 +57,22 @@ A project repository can optionally include a `flasher.json` in its root directo
 }
 ```
 
-### Optional Instant-Update Webhook (in Firmware Repos)
-The 30-minute cron in `.github/workflows/sync-catalog.yml` updates `data/catalog.json` automatically with zero setup in other repos. If you also want updates within seconds of publishing a release, add a step to a firmware repo's release workflow using a Personal Access Token (`WEB_FLASHER_DISPATCH_TOKEN` with `repo` scope):
+### Automatic Updates on Release (Webhook in Firmware Repos)
+`.github/workflows/sync-catalog.yml` runs on push to `main`, manual `workflow_dispatch`, and `repository_dispatch` (`firmware-released`). To trigger an automatic catalog rebuild & Pages deploy whenever a firmware repo publishes a release, create a fine-grained Personal Access Token with **Contents: Read and write** on `Universal-Web-Flasher`, save it as `UNIVERSAL_WEB_FLASHER_DISPATCH_TOKEN` in the firmware repo's Actions secrets, and add this step to its release workflow:
 
 ```yaml
 - name: Notify Universal Web Flasher
-  if: ${{ secrets.WEB_FLASHER_DISPATCH_TOKEN != '' }}
+  env:
+    DISPATCH_TOKEN: ${{ secrets.UNIVERSAL_WEB_FLASHER_DISPATCH_TOKEN }}
   run: |
-    curl -fsSL -X POST \
-      -H "Accept: application/vnd.github+json" \
-      -H "Authorization: Bearer ${{ secrets.WEB_FLASHER_DISPATCH_TOKEN }}" \
-      "https://api.github.com/repos/ForkTheState/Universal-Web-Flasher/dispatches" \
-      -d '{"event_type":"firmware-released"}'
+    if [[ -n "${DISPATCH_TOKEN}" ]]; then
+      curl -fsSL -X POST \
+        -H "Accept: application/vnd.github+json" \
+        -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+        -H "X-GitHub-Api-Version: 2022-11-28" \
+        "https://api.github.com/repos/ForkTheState/Universal-Web-Flasher/dispatches" \
+        -d '{"event_type":"firmware-released"}'
+    fi
 ```
 
 ### Deep-Linking from Project READMEs
@@ -82,7 +85,7 @@ You can link directly to a specific project, release, or chip:
 ## Local Development
 
 ```bash
-# Refresh data/catalog.json locally
+# Generate data/catalog.json locally (gitignored)
 python3 scripts/sync_catalog.py
 
 # Serve locally (WebSerial works on http://localhost)
